@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 198" width="920" height="198" role="img" aria-label="Animated Tech Stack Icons">
+  <defs>
+    <style>
+      .card { fill: #111827; stroke: #1f2937; stroke-width: 1.2; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-size: 11px; font-weight: 600; fill: #e5e7eb; text-anchor: middle; }
+      .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; fill: #9ca3af; text-anchor: middle; }
+      .ico { animation: float 3.2s ease-in-out infinite; }
+      .d1 { animation-delay: 0.0s; }
+      .d2 { animation-delay: 0.2s; }
+      .d3 { animation-delay: 0.4s; }
+      .d4 { animation-delay: 0.6s; }
+      .d5 { animation-delay: 0.8s; }
+      .d6 { animation-delay: 1.0s; }
+      .d7 { animation-delay: 0.3s; }
+      .d8 { animation-delay: 0.5s; }
+      .d9 { animation-delay: 0.7s; }
+      .d10 { animation-delay: 0.9s; }
+      .d11 { animation-delay: 1.1s; }
+      .d12 { animation-delay: 1.3s; }
+      .ring { animation: ring 2.8s ease-in-out infinite; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes ring {
+        0%, 100% { stroke-opacity: 0.35; }
+        50% { stroke-opacity: 0.95; }
+      }
+    </style>
+  </defs>
+
+  <rect width="920" height="198" rx="14" fill="#09090b" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Row 1: App & 3D -->
+  <g transform="translate(20, 16)">
+    <g class="ico d1">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <circle class="ring" cx="68" cy="28" r="14" fill="#000" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="68" y="32" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">N</text>
+      <text class="lbl" x="68" y="55">Next.js 16</text>
+      <text class="sub" x="68" y="67">App Router + API</text>
+    </g>
+
+    <g class="ico d2" transform="translate(148, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <ellipse class="ring" cx="68" cy="28" rx="15" ry="6" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+      <ellipse class="ring" cx="68" cy="28" rx="15" ry="6" fill="none" stroke="#38bdf8" stroke-width="1.4" transform="rotate(60 68 28)"/>
+      <ellipse class="ring" cx="68" cy="28" rx="15" ry="6" fill="none" stroke="#38bdf8" stroke-width="1.4" transform="rotate(120 68 28)"/>
+      <circle cx="68" cy="28" r="3" fill="#38bdf8"/>
+      <text class="lbl" x="68" y="55">React 19</text>
+      <text class="sub" x="68" y="67">UI + Streaming</text>
+    </g>
+
+    <g class="ico d3" transform="translate(296, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <rect class="ring" x="54" y="14" width="28" height="28" rx="6" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.2"/>
+      <text x="68" y="33" font-family="monospace" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">TS</text>
+      <text class="lbl" x="68" y="55">TypeScript 5</text>
+      <text class="sub" x="68" y="67">Strict Mode</text>
+    </g>
+
+    <g class="ico d4" transform="translate(444, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <polygon class="ring" points="68,14 82,40 54,40" fill="none" stroke="#a78bfa" stroke-width="1.8"/>
+      <polygon points="68,21 75,35 61,35" fill="#8b5cf6" fill-opacity="0.5"/>
+      <text class="lbl" x="68" y="55">Three.js + R3F</text>
+      <text class="sub" x="68" y="67">3D GLB Avatar</text>
+    </g>
+
+    <g class="ico d5" transform="translate(592, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <path class="ring" d="M55 31c2-5 6-7 10-5 2 1 3 3 6 3 3 0 5-2 7-5-2 6-6 9-10 7-2-1-3-3-6-3-3 0-5 1-7 3z" fill="#06b6d4" stroke="#22d3ee" stroke-width="1.2"/>
+      <text class="lbl" x="68" y="55">Tailwind CSS 4</text>
+      <text class="sub" x="68" y="67">shadcn/ui</text>
+    </g>
+
+    <g class="ico d6" transform="translate(740, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <path class="ring" d="M52 28h6l4-9 5 18 5-13 4 4h10" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="lbl" x="68" y="55">Web Audio API</text>
+      <text class="sub" x="68" y="67">VAD + Barge-In</text>
+    </g>
+  </g>
+
+  <!-- Row 2: Local Open-Source AI Models -->
+  <g transform="translate(20, 106)">
+    <g class="ico d7">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <circle class="ring" cx="68" cy="28" r="13" fill="#0f172a" stroke="#f8fafc" stroke-width="1.5"/>
+      <circle cx="63" cy="26" r="2" fill="#f8fafc"/>
+      <circle cx="73" cy="26" r="2" fill="#f8fafc"/>
+      <path d="M62 32q6 4 12 0" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
+      <text class="lbl" x="68" y="55">Ollama</text>
+      <text class="sub" x="68" y="67">Local GPU Runtime</text>
+    </g>
+
+    <g class="ico d8" transform="translate(148, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <polygon class="ring" points="68,13 80,20 80,35 68,42 56,35 56,20" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+      <text x="68" y="32" font-family="monospace" font-size="10" font-weight="700" fill="#e0e7ff" text-anchor="middle">Q2.5</text>
+      <text class="lbl" x="68" y="55">Qwen 2.5</text>
+      <text class="sub" x="68" y="67">3B &amp; 1.5B (Apache)</text>
+    </g>
+
+    <g class="ico d9" transform="translate(296, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <rect class="ring" x="54" y="15" width="28" height="24" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="68" y1="39" x2="68" y2="44" stroke="#34d399" stroke-width="2"/>
+      <circle cx="68" cy="27" r="4" fill="#34d399"/>
+      <text class="lbl" x="68" y="55">Whisper</text>
+      <text class="sub" x="68" y="67">base.en / tiny.en</text>
+    </g>
+
+    <g class="ico d10" transform="translate(444, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <circle class="ring" cx="68" cy="28" r="13" fill="#4c1d95" stroke="#c084fc" stroke-width="1.5"/>
+      <path d="M62 24v8M68 20v16M74 24v8" stroke="#f3e8ff" stroke-width="2" stroke-linecap="round"/>
+      <text class="lbl" x="68" y="55">Kokoro-82M</text>
+      <text class="sub" x="68" y="67">fp32 · bm_daniel</text>
+    </g>
+
+    <g class="ico d11" transform="translate(592, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <path class="ring" d="M55 28q13-11 26 0q-13 11-26 0z" fill="#7c2d12" stroke="#fb923c" stroke-width="1.5"/>
+      <line x1="57" y1="28" x2="79" y2="28" stroke="#ffedd5" stroke-width="1.2"/>
+      <text class="lbl" x="68" y="55">wav2vec2</text>
+      <text class="sub" x="68" y="67">q8 · 15 Visemes</text>
+    </g>
+
+    <g class="ico d12" transform="translate(740, 0)">
+      <rect class="card" x="0" y="0" width="136" height="74" rx="12"/>
+      <rect class="ring" x="53" y="15" width="30" height="26" rx="7" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
+      <text x="68" y="32" font-family="monospace" font-size="9" font-weight="700" fill="#fef08a" text-anchor="middle">ONNX</text>
+      <text class="lbl" x="68" y="55">Transformers.js</text>
+      <text class="sub" x="68" y="67">v4 + phonemizer</text>
+    </g>
+  </g>
+</svg>
