@@ -133,6 +133,19 @@ corepack yarn dev
 
 Open **[http://localhost:3000](http://localhost:3000)**, choose your role, mode (`Combined`, `Software Tech`, or `HR / Behavioral`), seniority, track, and speed profile (`Fast 1.5B` / `Balanced 3B`), then click **Start Live Voice Interview** (headphones recommended for barge-in).
 
+### Share Live Public HTTPS Link (Free — No Account)
+To let someone else try Daniel on their laptop or phone (HTTPS is required for browser microphone access) while keeping full RTX 3050 GPU speed:
+
+```bash
+# Install once
+winget install --id Cloudflare.cloudflared -e
+
+# In a second terminal (while `corepack yarn start` is running)
+powershell -ExecutionPolicy Bypass -File scripts/share.ps1
+```
+
+Cloudflare prints a live **`https://....trycloudflare.com`** link you can share immediately (stays online as long as your laptop is running).
+
 ### Optional `.env` Overrides
 See [`.env.example`](./.env.example) to override:
 - `OLLAMA_MODEL` / `OLLAMA_DEBRIEF_MODEL` / `OLLAMA_BASE_URL`
