@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.youtube.com/watch?v=gZU-UKFnhhA" title="Watch Demo Video on YouTube"><img alt="Demo Video" src="https://img.shields.io/badge/Demo%20Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/></a>
   <a href="https://nextjs.org/" title="Next.js 16 — App Router & Streaming API"><img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.3-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"/></a>
   <a href="https://react.dev/" title="React 19"><img alt="React 19" src="https://img.shields.io/badge/React-19.2-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/></a>
   <a href="https://www.typescriptlang.org/" title="TypeScript 5"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/></a>
@@ -108,23 +109,57 @@ Model weights are **not committed to Git** (they exceed GitHub's 100 MB file lim
 
 ---
 
-## Quick Start (Zero API Keys)
+## Run Locally (Reviewer Setup — Zero API Keys)
 
+Everything runs locally with **no `.env` file and no API keys required**.
+
+### Prerequisites
+- **Node.js v20+** *(tested on v22)* — [nodejs.org](https://nodejs.org/)
+- **Git** — [git-scm.com](https://git-scm.com/)
+- **Ollama** — [ollama.com](https://ollama.com/)
+- **Browser:** Chrome or Edge *(headphones recommended so Daniel doesn't hear his own audio)*
+- **Disk & Hardware:** ~4.5 GB free disk; 16 GB RAM + 4 GB VRAM GPU recommended (~1.2–1.4s replies)
+
+### 1. Pull the Local LLM in Ollama
 ```bash
-# 1. Install Ollama (https://ollama.com) and pull the local LLMs
-ollama pull qwen2.5:3b
-ollama pull qwen2.5:1.5b   # optional: enables Fast (1.5B) mode in UI
+ollama pull qwen2.5:3b      # required (default Balanced + Debrief)
+ollama pull qwen2.5:1.5b    # optional (enables Fast 1.5B toggle)
+```
+*(If Ollama isn't already running in the background, start it with `ollama serve`.)*
 
-# 2. Clone & install dependencies
+### 2. Clone & Install
+```bash
 git clone https://github.com/MK-codes365/Voice-agent.git
 cd Voice-agent
+corepack enable
 corepack yarn install
+```
+*(If `yarn` is not recognized, prefix commands with `corepack`, e.g., `corepack yarn install`.)*
 
-# 3. Run (no .env needed — ONNX models auto-download once on first run)
+### 3. Build & Run
+```bash
+# Production mode (fastest, recommended)
+corepack yarn build
+corepack yarn start
+
+# Or dev mode (hot reload)
 corepack yarn dev
 ```
 
-Open **[http://localhost:3000](http://localhost:3000)**, choose your role, mode (`Combined`, `Software Tech`, or `HR / Behavioral`), seniority, track, and speed profile (`Fast 1.5B` / `Balanced 3B`), then click **Start Live Voice Interview** (headphones recommended for barge-in).
+Open **[http://localhost:3000](http://localhost:3000)** in Chrome or Edge. On the first load, the server automatically downloads and caches the 3 local ONNX models (~950 MB total: Whisper, Kokoro-82M, wav2vec2).
+
+### 4. Try It
+1. Wait until **"All local models ready"** turns green *(click refresh if it briefly shows checking during first warmup)*.
+2. Pick a preset (e.g., **Full-Stack SWE**), put on **headphones**, and click **Start Live Voice Interview** *(or **Start with Typed Answers** — Daniel still speaks aloud)*.
+3. **Shortcuts:** **`Space`** = toggle mic / send answer, **`Esc`** = interrupt Daniel.
+4. Click **End Interview** anytime for the **Debrief Scorecard** (with `Copy` and `.txt` download).
+
+### Quick Troubleshooting
+- **Ollama shows not ready:** Run `ollama serve` and confirm `ollama list` shows `qwen2.5:3b`.
+- **First turn takes 10–20s:** One-time ONNX download + Ollama cold load; later turns take ~1.2–1.4s on GPU.
+- **Daniel interrupts himself:** Speakers are feeding back into the mic — use headphones.
+- **Mic blocked:** Open via `http://localhost:3000` (or HTTPS via `scripts/share.ps1`) and allow mic access.
+- **Windows FAT32 drive (`EISDIR` / Turbopack error):** Handled automatically by [`scripts/run-next.cjs`](./scripts/run-next.cjs).
 
 ### Share Live Public HTTPS Link (Free — No Account)
 To let someone else try Daniel on their laptop or phone (HTTPS is required for browser microphone access) while keeping full RTX 3050 GPU speed:
