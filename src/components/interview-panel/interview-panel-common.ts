@@ -1,4 +1,1 @@
-export type InterviewPanelProps = {
-  onToggleMakeItReal?: () => void;
-  showMakeItReal?: boolean;
-};
+export type InterviewPanelProps = object;

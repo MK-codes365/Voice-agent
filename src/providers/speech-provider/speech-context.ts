@@ -12,7 +12,6 @@ import {
   InterviewTurn,
 } from "@/constants/interviewer";
 import { LocalStatusResponse } from "@/api/interview-api";
-import { UIMessage } from "ai";
 
 export type InterviewStatus = "setup" | "active" | "debriefing" | "ended";
 
@@ -27,7 +26,6 @@ type SpeechContextValue = {
   isLoading: boolean;
   getCurrentTime: () => number;
   getAudioLevel: () => number;
-  setAudioDelayMs: (delayMs: number) => void;
   stopSpeaking: () => void;
 
   // Daniel local open-source interviewer state
@@ -57,13 +55,6 @@ type SpeechContextValue = {
   voiceError: string | null;
   toggleMic: () => Promise<void>;
   sendVoiceNow: () => void;
-
-  // Legacy fields kept compatible with existing components
-  tts: (message: string) => Promise<void>;
-  chatMessages: UIMessage[];
-  startConversation: () => Promise<void>;
-  stopConversation: () => Promise<void>;
-  hasConversationStarted: boolean;
 };
 
 export const SpeechContext = createContext<SpeechContextValue>({
@@ -74,7 +65,6 @@ export const SpeechContext = createContext<SpeechContextValue>({
   phonemes: undefined,
   getCurrentTime: () => 0,
   getAudioLevel: () => 0,
-  setAudioDelayMs: () => {},
   stopSpeaking: () => {},
   isSpeaking: false,
   isLoading: false,
@@ -103,10 +93,4 @@ export const SpeechContext = createContext<SpeechContextValue>({
   voiceError: null,
   toggleMic: async () => {},
   sendVoiceNow: () => {},
-
-  tts: async () => {},
-  chatMessages: [],
-  startConversation: async () => {},
-  stopConversation: async () => {},
-  hasConversationStarted: false,
 });

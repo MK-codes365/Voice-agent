@@ -48,9 +48,4 @@ export type LocalStatusResponse = {
   whisper: { model: string; ready: boolean };
   kokoro: { model: string; voice: string; ready: boolean };
   lipSync: { model: string; ready: boolean };
-  optionalKeys: {
-    decart: boolean;
-    openai: boolean;
-    elevenLabs: boolean;
-  };
 };

@@ -14,7 +14,6 @@ import {
   MicOff,
   RefreshCw,
   Send,
-  Sparkles,
   Square,
   VolumeX,
   XCircle,
@@ -195,8 +194,7 @@ const ScoreRing: FC<{ score: number }> = (props) => {
   );
 };
 
-export const InterviewPanel: FC<InterviewPanelProps> = (props) => {
-  const { onToggleMakeItReal, showMakeItReal } = props;
+export const InterviewPanel: FC<InterviewPanelProps> = () => {
   const {
     interviewStatus,
     config,
@@ -345,19 +343,6 @@ export const InterviewPanel: FC<InterviewPanelProps> = (props) => {
                 </Button>
               )}
             </>
-          )}
-
-          {localStatus?.optionalKeys.decart && onToggleMakeItReal && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={onToggleMakeItReal}
-              className="h-8 border-white/15 bg-white/5 text-xs text-neutral-200 hover:bg-white/10"
-            >
-              <Sparkles className="mr-1.5 h-3.5 w-3.5" />
-              {showMakeItReal ? "Interview" : "Make It Real"}
-            </Button>
           )}
         </div>
       </div>

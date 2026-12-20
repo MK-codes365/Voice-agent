@@ -81,10 +81,9 @@ Model weights are **not committed to Git** (they exceed GitHub's 100 MB file lim
 ### Frontend & 3D
 - **[Next.js 16.3](https://nextjs.org/)** (App Router, API routes, streaming NDJSON)
 - **[React 19.2](https://react.dev/)** + **[TypeScript 5](https://www.typescriptlang.org/)** (`strict: true`)
-- **[Three.js](https://threejs.org/)**, **[@react-three/fiber](https://github.com/pmndrs/react-three-fiber)**, **[@react-three/drei](https://github.com/pmndrs/drei)**, **[@react-three/xr](https://github.com/pmndrs/react-three-xr)**
+- **[Three.js](https://threejs.org/)**, **[@react-three/fiber](https://github.com/pmndrs/react-three-fiber)**, **[@react-three/drei](https://github.com/pmndrs/drei)**
 - **[Tailwind CSS 4](https://tailwindcss.com/)**, **shadcn/ui** (`Radix UI`, `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `tailwindcss-animate`, `tailwind-scrollbar`)
 - **[Leva](https://github.com/pmndrs/leva)** (real-time 3D expression & morph-target debug controls)
-- **[SWR](https://swr.vercel.app/)** (data fetching & mutations)
 - **Web Audio API** (`AudioContext`, `AnalyserNode`, RMS VAD, barge-in interruption, sample-accurate playback clock)
 
 ### Local AI Runtime & Backend
@@ -93,12 +92,6 @@ Model weights are **not committed to Git** (they exceed GitHub's 100 MB file lim
 - **[phonemizer](https://www.npmjs.com/package/phonemizer)** (bundled WASM `eSpeak-NG` G2P for Kokoro-82M)
 - **[Zod](https://zod.dev/)** (schema validation for replies and post-interview scorecards)
 - **Yarn 4** via Corepack + cross-platform launcher [`scripts/run-next.cjs`](./scripts/run-next.cjs) (auto-handles Windows FAT32 `readlink` / `--webpack`)
-
-### Optional Legacy Cloud Integrations (Disabled by Default)
-Kept behind optional environment variables in [`.env.example`](./.env.example) if you ever want to swap in paid APIs:
-- **OpenAI** (`@ai-sdk/openai`, `ai`) — legacy `/api/text-to-speech` route
-- **ElevenLabs** (`elevenlabs`, `@11labs/react`, `voice-stream`) — legacy cloud TTS & Conversational AI WebSocket
-- **Decart** (`@decartai/sdk`) — optional *"Make It Real"* photoreal WebRTC overlay
 
 ---
 

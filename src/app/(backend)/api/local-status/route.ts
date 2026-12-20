@@ -44,10 +44,5 @@ export async function GET() {
       model: PHONEME_MODEL_ID,
       ready: true,
     },
-    optionalKeys: {
-      decart: Boolean(process.env.DECART_API_KEY),
-      openai: Boolean(process.env.OPENAI_API_KEY),
-      elevenLabs: Boolean(process.env.ELEVEN_LABS_API_KEY),
-    },
   });
 }

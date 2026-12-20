@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Camera,
   Captions,
@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { Canvas } from "@/components/canvas";
 import { CameraPreset, Scenario } from "@/components/scenario";
-import { MakeItReal } from "@/components/make-it-real";
 import { InterviewPanel } from "@/components/interview-panel";
 import { useSpeech } from "@/providers/speech-provider";
 import { EXPRESSION_LABELS } from "@/constants/interviewer";
@@ -64,9 +63,7 @@ const CAMERA_LABELS: Record<CameraPreset, string> = {
 };
 
 export const AvatarStage = () => {
-  const canvasContainerRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const [showMakeItReal, setShowMakeItReal] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("portrait");
   const [resetSignal, setResetSignal] = useState(0);
   const [showCaptions, setShowCaptions] = useState(true);
@@ -163,11 +160,6 @@ export const AvatarStage = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [interviewStatus, sendVoiceNow, stopSpeaking, toggleMic]);
 
-  const getSourceCanvas = useCallback(
-    () => canvasContainerRef.current?.querySelector("canvas") ?? null,
-    [],
-  );
-
   const cycleCamera = () => {
     const idx = CAMERA_ORDER.indexOf(cameraPreset);
     setCameraPreset(CAMERA_ORDER[(idx + 1) % CAMERA_ORDER.length]);
@@ -205,15 +197,8 @@ export const AvatarStage = () => {
 
   return (
     <div className="fixed inset-0 flex flex-col md:flex-row bg-neutral-950">
-      <div
-        ref={canvasContainerRef}
-        className="relative h-[45%] w-full overflow-hidden md:h-full md:w-[56%]"
-      >
-        <Canvas
-          shadows
-          camera={{ position: [0, 0, 0], fov: 28 }}
-          gl={{ preserveDrawingBuffer: true }}
-        >
+      <div className="relative h-[45%] w-full overflow-hidden md:h-full md:w-[56%]">
+        <Canvas shadows camera={{ position: [0, 0, 0], fov: 28 }}>
           <Scenario cameraPreset={cameraPreset} resetSignal={resetSignal} />
         </Canvas>
 
@@ -402,23 +387,7 @@ export const AvatarStage = () => {
       </div>
 
       <div className="relative z-20 h-[55%] w-full md:h-full md:w-[44%]">
-        {showMakeItReal ? (
-          <div className="relative h-full w-full">
-            <button
-              type="button"
-              onClick={() => setShowMakeItReal(false)}
-              className="absolute right-3 top-3 z-30 rounded-full border border-white/15 bg-black/70 px-3 py-1 text-xs text-white backdrop-blur-md hover:bg-black/90"
-            >
-              Back to Interview
-            </button>
-            <MakeItReal getSourceCanvas={getSourceCanvas} />
-          </div>
-        ) : (
-          <InterviewPanel
-            showMakeItReal={showMakeItReal}
-            onToggleMakeItReal={() => setShowMakeItReal((prev) => !prev)}
-          />
-        )}
+        <InterviewPanel />
       </div>
     </div>
   );

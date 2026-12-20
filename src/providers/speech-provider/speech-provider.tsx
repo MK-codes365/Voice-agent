@@ -5,11 +5,9 @@ import {
   PropsWithChildren,
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
-import { UIMessage } from "ai";
 import {
   DEFAULT_INTERVIEW_CONFIG,
   InterviewConfig,
@@ -77,7 +75,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
     isSpeaking,
     getCurrentTime,
     getAudioLevel,
-    setAudioDelayMs,
   } = useLipSyncManager();
 
   const [interviewStatus, setInterviewStatus] =
@@ -100,7 +97,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
 
   const turnsRef = useRef<InterviewTurn[]>(turns);
   const configRef = useRef<InterviewConfig>(config);
-  const inFlightRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const turnEventIdRef = useRef(1);
 
@@ -161,7 +157,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
       const abortController = new AbortController();
       abortControllerRef.current = abortController;
 
-      inFlightRef.current = true;
       setIsLoading(true);
       setError(null);
       setFacialExpression("thinking");
@@ -309,7 +304,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
       } finally {
         if (abortControllerRef.current === abortController) {
           abortControllerRef.current = null;
-          inFlightRef.current = false;
           setIsLoading(false);
         }
       }
@@ -493,17 +487,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
     }
   }, [isMicActive, startMic, stopMic, unlockAudio]);
 
-  const chatMessages = useMemo<UIMessage[]>(
-    () =>
-      turns.map((turn, index) => ({
-        id: `turn-${index}`,
-        role: turn.role,
-        content: turn.content,
-        parts: [{ type: "text", text: turn.content }],
-      })),
-    [turns],
-  );
-
   return (
     <SpeechContext.Provider
       value={{
@@ -516,7 +499,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
         isLoading,
         getCurrentTime,
         getAudioLevel,
-        setAudioDelayMs,
         stopSpeaking,
 
         interviewStatus,
@@ -543,12 +525,6 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
         voiceError,
         toggleMic,
         sendVoiceNow,
-
-        tts: sendInterviewMessage,
-        chatMessages,
-        startConversation: startMic,
-        stopConversation: async () => stopMic(),
-        hasConversationStarted: isMicActive,
       }}
     >
       {children}
