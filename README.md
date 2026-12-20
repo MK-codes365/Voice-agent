@@ -191,7 +191,3 @@ See [`.env.example`](./.env.example) to override:
 
 ---
 
-## Acknowledgments & License
-
-- Inspired by [`danieloquelis/chat-avatar-ai`](https://github.com/danieloquelis/chat-avatar-ai) and [`asanchezyali/talking-avatar-with-ai`](https://github.com/asanchezyali/talking-avatar-with-ai).
-- Released under the **MIT License** — see [`LICENSE.md`](./LICENSE.md).
