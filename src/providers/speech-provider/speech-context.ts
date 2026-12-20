@@ -20,6 +20,8 @@ type SpeechContextValue = {
   // Core avatar state (read by Avatar inside useFrame)
   facialExpression: FacialExpression;
   animation: AvatarAnimationType;
+  previewExpression: (expression: FacialExpression | null) => void;
+  activePreviewExpression: FacialExpression | null;
   phonemes: Phoneme | undefined;
   isSpeaking: boolean;
   isLoading: boolean;
@@ -67,6 +69,8 @@ type SpeechContextValue = {
 export const SpeechContext = createContext<SpeechContextValue>({
   facialExpression: "default",
   animation: "Idle",
+  previewExpression: () => {},
+  activePreviewExpression: null,
   phonemes: undefined,
   getCurrentTime: () => 0,
   getAudioLevel: () => 0,

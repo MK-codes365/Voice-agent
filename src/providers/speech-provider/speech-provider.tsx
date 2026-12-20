@@ -82,6 +82,8 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
 
   const [interviewStatus, setInterviewStatus] =
     useState<InterviewStatus>("setup");
+  const [activePreviewExpression, setActivePreviewExpression] =
+    useState<FacialExpression | null>(null);
   const [config, setConfig] = useState<InterviewConfig>(
     DEFAULT_INTERVIEW_CONFIG,
   );
@@ -465,6 +467,23 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
     stopSpeaking,
   ]);
 
+  const previewExpression = useCallback(
+    (expr: FacialExpression | null) => {
+      setActivePreviewExpression(expr);
+      setFacialExpression(expr ?? "default");
+      if (expr === "thinking" || expr === "skeptical" || expr === "concerned") {
+        setAnimation("ThoughtfulHeadShake");
+      } else if (expr === "surprised") {
+        setAnimation("Surprised");
+      } else if (expr === "impressed" || expr === "smile") {
+        setAnimation("HappyIdle");
+      } else {
+        setAnimation("Idle");
+      }
+    },
+    [setAnimation, setFacialExpression],
+  );
+
   const toggleMic = useCallback(async () => {
     unlockAudio();
     if (isMicActive) {
@@ -490,6 +509,8 @@ export const SpeechProvider: FC<PropsWithChildren> = (props) => {
       value={{
         facialExpression,
         animation,
+        previewExpression,
+        activePreviewExpression,
         phonemes,
         isSpeaking,
         isLoading,
