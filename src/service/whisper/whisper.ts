@@ -2,6 +2,7 @@ import {
   pipeline,
   type AutomaticSpeechRecognitionPipeline,
 } from "@huggingface/transformers";
+import { getOnnxThreadCount } from "@/utils/onnx-threads";
 import {
   TranscriptionResult,
   WHISPER_MODEL_ID,
@@ -21,7 +22,7 @@ const getTranscriber = () => {
         // and cleaner than q8 (854ms vs 1074ms on 4.95s audio).
         dtype: "fp32",
         session_options: {
-          intraOpNumThreads: 6,
+          intraOpNumThreads: getOnnxThreadCount(),
           graphOptimizationLevel: "all",
         },
       },

@@ -5,6 +5,7 @@ import {
   type PreTrainedModel,
 } from "@huggingface/transformers";
 import vocab from "./phoneme-vocab.json";
+import { getOnnxThreadCount } from "@/utils/onnx-threads";
 import {
   MouthCue,
   PHONEME_MODEL_ID,
@@ -35,7 +36,7 @@ const getModel = () => {
       const model = await Wav2Vec2ForCTC.from_pretrained(PHONEME_MODEL_ID, {
         dtype: "q8",
         session_options: {
-          intraOpNumThreads: 6,
+          intraOpNumThreads: getOnnxThreadCount(),
           graphOptimizationLevel: "all",
         },
       });

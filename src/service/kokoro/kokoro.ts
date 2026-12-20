@@ -9,6 +9,7 @@ import {
 } from "@huggingface/transformers";
 import { phonemize } from "phonemizer";
 import { resampleFloat32ToInt16 } from "@/utils/resample-pcm";
+import { getOnnxThreadCount } from "@/utils/onnx-threads";
 import {
   KOKORO_DEFAULT_VOICE,
   KOKORO_MODEL_ID,
@@ -37,7 +38,7 @@ const getModel = () => {
         StyleTextToSpeech2Model.from_pretrained(KOKORO_MODEL_ID, {
           dtype: "fp32",
           session_options: {
-            intraOpNumThreads: 6,
+            intraOpNumThreads: getOnnxThreadCount(),
             graphOptimizationLevel: "all",
           },
         }),

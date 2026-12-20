@@ -157,7 +157,7 @@ const checkHealth = async (): Promise<OllamaHealth> => {
   try {
     const response = await fetch(`${baseUrl}/api/tags`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) {
       return {

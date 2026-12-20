@@ -8,11 +8,16 @@ const nextConfig: NextConfig = {
     "onnxruntime-node",
     "phonemizer",
   ],
-  // G: is FAT32, where Node's fs.readlink throws EISDIR instead of EINVAL.
-  webpack: (config) => {
-    config.resolve.symlinks = false;
-    return config;
-  },
+  // Only attach the webpack symlink override on Windows FAT32 drives (flagged
+  // by scripts/run-next.cjs) so Linux/Docker/NTFS builds use clean Turbopack.
+  ...(process.env.NEXT_FAT32_SHIM === "1"
+    ? {
+        webpack: (config) => {
+          config.resolve.symlinks = false;
+          return config;
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;

@@ -34,6 +34,7 @@ if (needsShim) {
     .replace(/\\/g, "/");
   const flag = `--require "${shimPath}"`;
   env.NODE_OPTIONS = env.NODE_OPTIONS ? `${env.NODE_OPTIONS} ${flag}` : flag;
+  env.NEXT_FAT32_SHIM = "1";
 }
 
 const nextBin = require.resolve("next/dist/bin/next");
